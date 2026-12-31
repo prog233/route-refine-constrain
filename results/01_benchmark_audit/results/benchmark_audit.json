@@ -1,0 +1,11 @@
+{
+  "benchmark": "sml_mcp_benchmark (no LICENSE file; audit only, not redistributed)",
+  "n_scored": 100,
+  "regex_tool_exact_rate": 1.0,
+  "regex_params_all_present_rate": 0.8,
+  "regex_params_exact_rate": 0.79,
+  "expected_tool_name_leaked_in_prompt_rate": 1.0,
+  "expected_param_values_leaked_verbatim_rate": 0.8,
+  "published_model_baseline_for_reference": "Qwen2.5-0.5B greedy = 0.72 (repo metrics_summary.csv)",
+  "conclusion": "TEMPLATE-GAMEABLE: prompts name the tool and supply parameter values verbatim; a regex solves it without any model"
+}
