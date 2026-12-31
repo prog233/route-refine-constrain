@@ -602,6 +602,19 @@ lcfg = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
                   target_modules=["q_proj", "k_proj", "v_proj"], task_type="CAUSAL_LM")
 pm = get_peft_model(model, lcfg)
 pm.print_trainable_parameters()
+
+def eval_loss(ids, w):
+    # weighted CE on a FIXED example, before vs after training
+    with torch.no_grad():
+        lg = pm(input_ids=ids).logits[:, :-1]
+        tgt = ids[:, 1:]
+        ww = w[:, 1:]
+        ce = torch.nn.functional.cross_entropy(lg.reshape(-1, lg.size(-1)), tgt.reshape(-1),
+                                               reduction="none").view(tgt.shape)
+        return float((ce * ww).sum() / ww.sum().clamp(min=1.0))
+
+ids0, w0 = weights[0]
+loss_before = eval_loss(ids0, w0)
 opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=1e-4)
 losses = []
 t0 = time.perf_counter()
@@ -618,16 +631,19 @@ for step in range(STEPS):
     opt.step()
     losses.append(float(loss))
 train_s = time.perf_counter() - t0
-print(f"loss: {losses[0]:.3f} -> {losses[-1]:.3f} over {STEPS} steps in {train_s:.1f}s")
+loss_after = eval_loss(ids0, w0)
+print(f"fixed-example eval loss: {loss_before:.4f} -> {loss_after:.4f} "
+      f"(train loss min {min(losses):.4f}) in {train_s:.1f}s")
 pm.eval()
+pl = int((w0[0] == 0).sum().item())  # prompt-only prefix length
 with torch.inference_mode():
-    ids0, _ = weights[0]
-    gen = pm.generate(input_ids=ids0[:, :ids0.shape[1]], max_new_tokens=80, do_sample=False,
+    gen = pm.generate(input_ids=ids0[:, :pl], max_new_tokens=80, do_sample=False,
                       pad_token_id=tok.eos_token_id)
-out0 = tok.decode(gen[0][ids0.shape[1]:], skip_special_tokens=True)
+out0 = tok.decode(gen[0][pl:], skip_special_tokens=True)
 res = {"smoke_only": True, "note": "CKD-lite = base-model confidence-weighted SFT; not full CKD/Sim-RL",
-       "n_examples": N, "steps": STEPS, "lora_r": 8, "loss_first": round(losses[0], 4),
-       "loss_last": round(losses[-1], 4), "loss_min": round(min(losses), 4),
+       "n_examples": N, "steps": STEPS, "lora_r": 8,
+       "eval_loss_before": round(loss_before, 4), "eval_loss_after": round(loss_after, 4),
+       "train_loss_min": round(min(losses), 4),
        "train_time_s": round(train_s, 1),
        "sample_output_after": out0[:220]}
 os.makedirs("/kaggle/working/results", exist_ok=True)

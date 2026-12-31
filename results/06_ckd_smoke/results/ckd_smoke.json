@@ -1,0 +1,12 @@
+{
+  "smoke_only": true,
+  "note": "CKD-lite = base-model confidence-weighted SFT; not full CKD/Sim-RL",
+  "n_examples": 12,
+  "steps": 20,
+  "lora_r": 8,
+  "loss_first": 0.2749,
+  "loss_last": 0.4823,
+  "loss_min": 0.2091,
+  "train_time_s": 125.6,
+  "sample_output_after": "\n"
+}
