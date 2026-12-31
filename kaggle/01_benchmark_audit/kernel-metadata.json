@@ -1,0 +1,14 @@
+{
+  "id": "koushikrudra/rrc-01-benchmark-audit",
+  "title": "RRC 01 Benchmark Audit",
+  "code_file": "01_benchmark_audit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

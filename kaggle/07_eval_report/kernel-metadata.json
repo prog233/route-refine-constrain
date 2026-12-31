@@ -1,0 +1,22 @@
+{
+  "id": "koushikrudra/rrc-07-eval-report",
+  "title": "RRC 07 Eval Report",
+  "code_file": "07_eval_report.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "koushikrudra/rrc-00-env-check",
+    "koushikrudra/rrc-01-benchmark-audit",
+    "koushikrudra/rrc-02-mcp-atlas-loader",
+    "koushikrudra/rrc-03-router-baseline",
+    "koushikrudra/rrc-04-slm-baseline",
+    "koushikrudra/rrc-05-formatron-decode",
+    "koushikrudra/rrc-06-ckd-smoke"
+  ],
+  "model_sources": []
+}

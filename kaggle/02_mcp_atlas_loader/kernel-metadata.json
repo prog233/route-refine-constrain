@@ -1,0 +1,14 @@
+{
+  "id": "koushikrudra/rrc-02-mcp-atlas-loader",
+  "title": "RRC 02 MCP Atlas Loader",
+  "code_file": "02_mcp_atlas_loader.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

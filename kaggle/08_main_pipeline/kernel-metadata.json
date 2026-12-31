@@ -1,0 +1,14 @@
+{
+  "id": "koushikrudra/rrc-08-main-pipeline",
+  "title": "RRC 08 Main Pipeline",
+  "code_file": "08_main_pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

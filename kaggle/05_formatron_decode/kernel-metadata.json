@@ -1,0 +1,14 @@
+{
+  "id": "koushikrudra/rrc-05-formatron-decode",
+  "title": "RRC 05 Formatron Decode",
+  "code_file": "05_formatron_decode.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
