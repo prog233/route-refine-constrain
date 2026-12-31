@@ -585,15 +585,17 @@ for rec in train_recs:
 print("examples:", len(examples), "| mean seq len:", round(sum(e[0].shape[1] for e in examples) / len(examples), 1))
 
 # Pass 1 (no grad): base-model confidence on gold target tokens -> CKD-lite weights.
+# NOTE: torch.no_grad() (not inference_mode) so these tensors can later take part
+# in autograd-tracked loss computation; clone to detach from the graph.
 weights = []
-with torch.inference_mode():
+with torch.no_grad():
     for ids, w in examples:
         lg = model(ids).logits[0, :-1]
         tgt = ids[0, 1:]
         nll = torch.nn.functional.cross_entropy(lg, tgt, reduction="none")
         w2 = (1.0 - 0.5 * torch.exp(-nll)).clamp(min=0.1)
-        weights.append((ids, torch.cat([torch.zeros(1, 1),
-                                        torch.where(w[0, 1:] > 0, w2, torch.zeros_like(w2)).unsqueeze(0)], dim=1)))
+        weights.append((ids.clone(), torch.cat([torch.zeros(1, 1),
+                                                torch.where(w[0, 1:] > 0, w2, torch.zeros_like(w2)).unsqueeze(0)], dim=1).clone()))
 print("confidence weighting done (w in [0.1, 1.0]; known tokens down-weighted)")'''),
     ("code", r'''from peft import LoraConfig, get_peft_model
 lcfg = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
