@@ -1,0 +1,196 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n": 8,
+  "decoder": "formatron 0.5.0 (patched), JSON schema w/ tool enum",
+  "max_new_tokens": 160,
+  "unconstrained": {
+    "json_valid": 0.875,
+    "schema_valid": 0.875,
+    "tool_in_catalog": 0.875,
+    "tool_exact": 0.0,
+    "args_exact": 0.0,
+    "args_key_cover": 0.25
+  },
+  "constrained": {
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "tool_in_catalog": 1.0,
+    "tool_exact": 0.125,
+    "args_exact": 0.0,
+    "args_key_cover": 0.25
+  },
+  "paired_tool_exact_gain": 0.125,
+  "mean_latency_free_s": 6.93,
+  "mean_latency_constrained_s": 5.46,
+  "peak_rss_gb": 4.19,
+  "per_example": [
+    {
+      "task": "689bd255c0422b257e7dfcf4",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.91
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.73
+      }
+    },
+    {
+      "task": "6887c6d4614f06dc73af243e",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 7.55
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 8.05
+      }
+    },
+    {
+      "task": "689bd255c0422b257e7dfcbb",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.58
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.57
+      }
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f211",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 3.82
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 3.83
+      }
+    },
+    {
+      "task": "689a373e148a49f91233dfe4",
+      "free": {
+        "json_valid": false,
+        "schema_valid": false,
+        "tool_in_catalog": false,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 18.51
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": true,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 6.39
+      }
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1fe5",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 5.11
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 5.17
+      }
+    },
+    {
+      "task": "689a373e148a49f91233dfce",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.42
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.42
+      }
+    },
+    {
+      "task": "689f4d693e212e8ef339072a",
+      "free": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.54
+      },
+      "constrained": {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.5
+      }
+    }
+  ]
+}
