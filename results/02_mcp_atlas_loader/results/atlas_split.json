@@ -1,0 +1,43 @@
+{
+  "source": "ScaleAI/MCP-Atlas",
+  "license": "CC-BY-4.0",
+  "n_train": 500,
+  "n_dev_final": 60,
+  "dev_hash_sha256": "c8975edcf3d5741435740646ed3c8971f7c000a193ed58e99b3eeb4b924f5b21",
+  "slice": "first-step tool selection",
+  "enabled_tools_mean_dev": 15.03,
+  "top_first_call_tools_all": [
+    [
+      "exa_web_search_exa",
+      42
+    ],
+    [
+      "oxylabs_google_search_scraper",
+      41
+    ],
+    [
+      "filesystem_list_allowed_directories",
+      36
+    ],
+    [
+      "brave-search_brave_web_search",
+      34
+    ],
+    [
+      "cli-mcp-server_show_security_rules",
+      26
+    ],
+    [
+      "ddg-search_search",
+      25
+    ],
+    [
+      "open-library_get_book_by_title",
+      24
+    ],
+    [
+      "desktop-commander_get_config",
+      22
+    ]
+  ]
+}
