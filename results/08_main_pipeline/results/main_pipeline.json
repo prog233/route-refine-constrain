@@ -1,0 +1,384 @@
+{
+  "system": "router + solvers + Qwen0.5B+formatron (cpu)",
+  "n_queries": 36,
+  "routing_accuracy": 1.0,
+  "end_to_end_accuracy": 0.6389,
+  "per_class": {
+    "neural": {
+      "n": 16,
+      "correct": 3,
+      "lm_invoked": 16,
+      "accuracy": 0.1875,
+      "lm_invoked_rate": 1.0
+    },
+    "symbolic": {
+      "n": 10,
+      "correct": 10,
+      "lm_invoked": 0,
+      "accuracy": 1.0,
+      "lm_invoked_rate": 0.0
+    },
+    "abstain": {
+      "n": 10,
+      "correct": 10,
+      "lm_invoked": 0,
+      "accuracy": 1.0,
+      "lm_invoked_rate": 0.0
+    }
+  },
+  "lm_invoked_rate": 0.4444,
+  "router_ms_per_query": 1.497,
+  "solver_ms_per_query": 0.025,
+  "slm_mean_latency_s": 5.76,
+  "peak_rss_gb": 4.19,
+  "per_query": [
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.69,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 8.62,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 6.58,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 4.39,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 7.41,
+      "lm_invoked": true,
+      "correct": true,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": true,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.86,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 6.32,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.18,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 7.27,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.46,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.48,
+      "lm_invoked": true,
+      "correct": true,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": true,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 3.84,
+      "lm_invoked": true,
+      "correct": true,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": true,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.22,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 3.67,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": true,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.39,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "neural",
+      "routed": "neural",
+      "slm_latency_s": 5.84,
+      "lm_invoked": true,
+      "correct": false,
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "364"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "86"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "False"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "False"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "189.5"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "34.16"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "194.18"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "15"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "105.16"
+    },
+    {
+      "label": "symbolic",
+      "routed": "symbolic",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "169.88"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    },
+    {
+      "label": "abstain",
+      "routed": "abstain",
+      "lm_invoked": false,
+      "correct": true,
+      "answer": "clarification requested (underspecified request)"
+    }
+  ]
+}

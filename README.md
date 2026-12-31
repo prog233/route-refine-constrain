@@ -65,7 +65,29 @@ bash scripts/git_commit_push.sh "run 00_env_check"
 
 ## Results
 
-Filled from `results/*.json` as runs complete — see `results/main.json` for the aggregate.
+All runs executed on Kaggle CPU kernels (2 threads, no CUDA), 2027-01-01.
+Raw kernel outputs in `results/`, aggregate in `results/07_eval_report/results/main.json`.
+
+| # | Experiment | Key result |
+|---|---|---|
+| 01 | Regex audit of `sml_mcp_benchmark` | tool exact **100%** (name leaked in 100% of prompts), params exact 79% — a regex **beats** the published Qwen2.5-0.5B baseline (72%). Benchmark is template-gameable. |
+| 02 | MCP-Atlas frozen dev split | 60 tasks, 13–20 enabled tools/task (mean 15.0); sha256 `c8975edc…` reproduced identically locally and on Kaggle |
+| 03 | Router (TF-IDF + LR, weak labels) | routing accuracy **100%**, **1.45 ms/query**, 0 misroutes (feasibility baseline, synthetic+weak supervision documented) |
+| 04 | Qwen2.5-0.5B unconstrained (8 dev tasks) | json_valid 0.875, schema_valid 0.875, tool_in_catalog 0.875, **tool_exact 0.0**; majority-tool baseline also 0.0 |
+| 05 | + Formatron constrained (paired, same 8) | validity **1.0/1.0/1.0** on all structural axes, tool_exact **0.125** — *form fixed, semantics not*; constrained pass faster (5.5 s vs 6.9 s) |
+| 06 | CKD-lite smoke (confidence-weighted LoRA SFT, CPU) | fixed-example eval loss **0.2749 → 0.2084** (20 steps, 119 s) |
+| 07 | Aggregate + IPW proxy | IPW ≈ **0.0083 acc/W** (15 W CPU envelope assumed, not measured) |
+| 08 | Full RRC pipeline (36 queries) | routing 100%; end-to-end: symbolic **100%**, abstain **100%**, neural 18.75%; **LM invoked for only 44.4% of queries** |
+
+**Main finding.** On distractor-rich MCP-Atlas first-step tool selection, a 0.5B CPU model's
+structural validity goes to 100% under schema-constrained decoding while semantic accuracy stays
+near zero — constrained decoding solves *form*, not *selection*. The neuro-symbolic router is what
+makes the system accurate end-to-end on everything deterministically solvable, at millisecond cost,
+eliminating over half of LM invocations.
+
+**Scale caveat (honest):** these are smoke-scale runs (8–36 evaluation queries) that establish the
+pipeline and the qualitative gap, not final SOTA numbers. Full-scale evaluation, real teacher-logit
+CKD, and Sim-RL belong on longer/GPU runs.
 
 ## Security
 
