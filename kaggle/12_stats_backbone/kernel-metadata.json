@@ -1,0 +1,19 @@
+{
+  "id": "koushikrudra/rrc-12-stats-backbone",
+  "title": "RRC 12 Stats Backbone",
+  "code_file": "12_stats_backbone.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "koushikrudra/rrc-08-main-pipeline",
+    "koushikrudra/rrc-09-neural-upgrade",
+    "koushikrudra/rrc-10-rft-distill",
+    "koushikrudra/rrc-11-scale-eval"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "koushikrudra/rrc-10-rft-distill",
+  "title": "RRC 10 RFT Distill",
+  "code_file": "10_rft_distill.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
