@@ -1,0 +1,17 @@
+# Tested combination (Kaggle CPU kernel + local sandbox, Python 3.12)
+# torch: install the platform CPU wheel, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+transformers==4.51.3
+accelerate>=0.30
+datasets>=5.0
+formatron==0.5.0
+pydantic>=2,<3
+peft==0.22.0
+scikit-learn>=1.5
+pandas>=2.0
+psutil>=5.9
+
+# NOTE: formatron 0.5.0 has a packaging bug (pydantic-v1 shim inside a
+# pydantic-v2 package). scripts/patch_formatron.py fixes it at runtime;
+# notebooks 05/08 apply the same patch inline before importing formatron.

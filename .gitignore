@@ -1,0 +1,26 @@
+# secrets — never commit
+.kaggle/
+*.json.key
+*.key
+.env
+.env.*
+
+# benchmark data not licensed for redistribution
+sml_mcp_benchmark/
+data/raw/
+data/processed/
+
+# models / large artifacts
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# runtime junk
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+.cache/
+*.log
