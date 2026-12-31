@@ -656,17 +656,29 @@ NOTEBOOKS["07_eval_report"] = [
            "Collects `results/*.json` from kernels 00-06 (mounted via kernel_sources), builds the "
            "main table, and computes an **IPW proxy** (accuracy per watt; assumes a 15 W CPU "
            "envelope — an explicit assumption, not a measurement)."),
-    ("code", r'''import json, glob, os, datetime
+    ("code", r'''import json, os, datetime
+INPUT = "/kaggle/input"
+# diagnostic: show what the kernel_sources mounts actually contain
+tree = []
+for root, dirs, files in os.walk(INPUT):
+    for f in files:
+        tree.append(os.path.join(root, f))
+print("mounted files:", len(tree))
+for t in sorted(tree)[:40]:
+    print("  ", t)
 found = {}
-for p in sorted(glob.glob("/kaggle/input/*/results/*.json")):
-    key = os.path.basename(p)[:-5]
-    try:
-        found[key] = json.load(open(p))
-    except Exception as e:
-        found[key] = {"load_error": str(e)}
+for root, dirs, files in os.walk(INPUT):
+    for f in files:
+        if f.endswith(".json"):
+            p = os.path.join(root, f)
+            try:
+                found[os.path.basename(p)[:-5]] = json.load(open(p))
+            except Exception as e:
+                found[os.path.basename(p)[:-5]] = {"load_error": str(e)}
 os.makedirs("/kaggle/working/results", exist_ok=True)
 json.dump(found, open("/kaggle/working/results/main.json", "w"), indent=2)
-json.dump({"generated": str(datetime.datetime.utcnow()), "sources": sorted(found)},
+json.dump({"generated": str(datetime.datetime.utcnow()), "sources": sorted(found),
+           "mounted_files": sorted(tree)[:100]},
           open("/kaggle/working/results/main_manifest.json", "w"), indent=2)
 print("collected:", sorted(found))'''),
     ("code", r'''import json
