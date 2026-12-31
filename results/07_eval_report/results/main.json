@@ -1,1 +1,805 @@
-{}
+{
+  "__output__": [
+    {
+      "stream_name": "stderr",
+      "time": 10.402757833999999,
+      "data": "/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 10.402889634,
+      "data": "  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 11.975306898,
+      "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 11.975344333,
+      "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 11.975348326,
+      "data": "0.00s - to python to disable frozen modules.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 11.97535122,
+      "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 12.96098924,
+      "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 12.961043384,
+      "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 12.96104923,
+      "data": "0.00s - to python to disable frozen modules.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 12.961053151,
+      "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.494841525,
+      "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.49490365,
+      "data": "bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.698902993,
+      "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.698943189,
+      "data": "bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.698948471,
+      "data": "\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.69895201,
+      "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 26.698955993,
+      "data": "bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 33.256950125,
+      "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 33.256991476,
+      "data": "\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 33.256995686,
+      "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 37.048405702,
+      "data": "Dataset({\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 37.048445799,
+      "data": "    features: ['TASK', 'ENABLED_TOOLS', 'PROMPT', 'GTFA_CLAIMS', 'TRAJECTORY'],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 37.04844995,
+      "data": "    num_rows: 500\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 37.048452685,
+      "data": "})\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.207548624,
+      "data": "rows parsed: 500 | dev kept: 60\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.207592363,
+      "data": "enabled tools per dev task min/mean/max: 13 15.03 20\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233502439,
+      "data": "{\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23353924,
+      "data": "  \"source\": \"ScaleAI/MCP-Atlas\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233545552,
+      "data": "  \"license\": \"CC-BY-4.0\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233550007,
+      "data": "  \"n_train\": 500,\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233553797,
+      "data": "  \"n_dev_final\": 60,\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23355794,
+      "data": "  \"dev_hash_sha256\": \"c8975edcf3d5741435740646ed3c8971f7c000a193ed58e99b3eeb4b924f5b21\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233563103,
+      "data": "  \"slice\": \"first-step tool selection\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233567053,
+      "data": "  \"enabled_tools_mean_dev\": 15.03,\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233570898,
+      "data": "  \"top_first_call_tools_all\": [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233574601,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233578272,
+      "data": "      \"exa_web_search_exa\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233582253,
+      "data": "      42\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233586345,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233590107,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233594138,
+      "data": "      \"oxylabs_google_search_scraper\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23359804,
+      "data": "      41\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233620257,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233627684,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233631857,
+      "data": "      \"filesystem_list_allowed_directories\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233636005,
+      "data": "      36\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233639732,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233643447,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23364718,
+      "data": "      \"brave-search_brave_web_search\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233651163,
+      "data": "      34\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233654805,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233658434,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23366215,
+      "data": "      \"cli-mcp-server_show_security_rules\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233665983,
+      "data": "      26\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233669689,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233672785,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233675192,
+      "data": "      \"ddg-search_search\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233677711,
+      "data": "      25\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233679977,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233682376,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23368494,
+      "data": "      \"open-library_get_book_by_title\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233687405,
+      "data": "      24\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233689697,
+      "data": "    ],\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.23369203,
+      "data": "    [\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233694551,
+      "data": "      \"desktop-commander_get_config\",\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233697039,
+      "data": "      22\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233699949,
+      "data": "    ]\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233703414,
+      "data": "  ]\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 38.233707135,
+      "data": "}\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 43.050018936,
+      "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 43.050060333,
+      "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 43.317555798,
+      "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 43.317592199,
+      "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 44.411338113,
+      "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 44.523380831,
+      "data": "[NbConvertApp] Writing 67079 bytes to __notebook__.ipynb\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 48.564374722,
+      "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 49.437470306,
+      "data": "[NbConvertApp] Writing 340187 bytes to __results__.html\n"
+    }
+  ],
+  "benchmark_audit": {
+    "benchmark": "sml_mcp_benchmark (no LICENSE file; audit only, not redistributed)",
+    "n_scored": 100,
+    "regex_tool_exact_rate": 1.0,
+    "regex_params_all_present_rate": 0.8,
+    "regex_params_exact_rate": 0.79,
+    "expected_tool_name_leaked_in_prompt_rate": 1.0,
+    "expected_param_values_leaked_verbatim_rate": 0.8,
+    "published_model_baseline_for_reference": "Qwen2.5-0.5B greedy = 0.72 (repo metrics_summary.csv)",
+    "conclusion": "TEMPLATE-GAMEABLE: prompts name the tool and supply parameter values verbatim; a regex solves it without any model"
+  },
+  "__huggingface_repos__": {
+    "repos": [
+      {
+        "repoId": "ScaleAI/MCP-Atlas",
+        "repoType": "dataset",
+        "commitHash": "8c563b55d7c967755f474299848049834d624617",
+        "filePaths": [
+          "README.md",
+          "MCP-Atlas.parquet"
+        ]
+      }
+    ]
+  },
+  "formatron_metrics": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "n": 8,
+    "decoder": "formatron 0.5.0 (patched), JSON schema w/ tool enum",
+    "max_new_tokens": 160,
+    "unconstrained": {
+      "json_valid": 0.875,
+      "schema_valid": 0.875,
+      "tool_in_catalog": 0.875,
+      "tool_exact": 0.0,
+      "args_exact": 0.0,
+      "args_key_cover": 0.25
+    },
+    "constrained": {
+      "json_valid": 1.0,
+      "schema_valid": 1.0,
+      "tool_in_catalog": 1.0,
+      "tool_exact": 0.125,
+      "args_exact": 0.0,
+      "args_key_cover": 0.25
+    },
+    "paired_tool_exact_gain": 0.125,
+    "mean_latency_free_s": 6.93,
+    "mean_latency_constrained_s": 5.46,
+    "peak_rss_gb": 4.19,
+    "per_example": [
+      {
+        "task": "689bd255c0422b257e7dfcf4",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.91
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.73
+        }
+      },
+      {
+        "task": "6887c6d4614f06dc73af243e",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 7.55
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.05
+        }
+      },
+      {
+        "task": "689bd255c0422b257e7dfcbb",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.58
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.57
+        }
+      },
+      {
+        "task": "689e0b1d9c8e2ac413c1f211",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 3.82
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 3.83
+        }
+      },
+      {
+        "task": "689a373e148a49f91233dfe4",
+        "free": {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 18.51
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.39
+        }
+      },
+      {
+        "task": "689cd6f8522029b7ad7b1fe5",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.11
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.17
+        }
+      },
+      {
+        "task": "689a373e148a49f91233dfce",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.42
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.42
+        }
+      },
+      {
+        "task": "689f4d693e212e8ef339072a",
+        "free": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.54
+        },
+        "constrained": {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.5
+        }
+      }
+    ]
+  },
+  "router_metrics": {
+    "router": "tfidf(1-2gram)+logreg",
+    "weak_labels": true,
+    "train_n": 700,
+    "eval_n": 100,
+    "class_balance": {
+      "neural": 30,
+      "symbolic": 40,
+      "abstain": 30
+    },
+    "routing_accuracy": 1.0,
+    "per_class_recall": {
+      "symbolic": 1.0,
+      "neural": 1.0,
+      "abstain": 1.0
+    },
+    "fit_seconds": 0.797,
+    "predict_ms_per_query": 1.451,
+    "misroutes": {}
+  },
+  "slm_baseline": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "backend": "torch fp32 cpu",
+    "max_new_tokens": 160,
+    "n": 8,
+    "json_valid": 0.875,
+    "schema_valid": 0.875,
+    "tool_in_catalog": 0.875,
+    "tool_exact": 0.0,
+    "args_exact": 0.0,
+    "args_key_cover": 0.25,
+    "majority_tool_baseline": "oxylabs_google_search_scraper",
+    "majority_tool_exact_rate": 0.0,
+    "mean_latency_s": 7.44,
+    "mean_tok_per_s": 6.3,
+    "peak_rss_gb": 4.18,
+    "per_example": [
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.18,
+        "gen_tokens": 31,
+        "tok_per_s": 6.0
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 8.04,
+        "gen_tokens": 55,
+        "tok_per_s": 6.8
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.99,
+        "gen_tokens": 39,
+        "tok_per_s": 6.5
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.0,
+        "gen_tokens": 21,
+        "tok_per_s": 5.3
+      },
+      {
+        "json_valid": false,
+        "schema_valid": false,
+        "tool_in_catalog": false,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 20.26,
+        "gen_tokens": 154,
+        "tok_per_s": 7.6
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": true,
+        "latency_s": 5.56,
+        "gen_tokens": 34,
+        "tok_per_s": 6.1
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 5.76,
+        "gen_tokens": 36,
+        "tok_per_s": 6.2
+      },
+      {
+        "json_valid": true,
+        "schema_valid": true,
+        "tool_in_catalog": true,
+        "tool_exact": false,
+        "args_exact": false,
+        "args_key_cover": false,
+        "latency_s": 4.76,
+        "gen_tokens": 30,
+        "tok_per_s": 6.3
+      }
+    ]
+  },
+  "ckd_smoke": {
+    "smoke_only": true,
+    "note": "CKD-lite = base-model confidence-weighted SFT; not full CKD/Sim-RL",
+    "n_examples": 12,
+    "steps": 20,
+    "lora_r": 8,
+    "eval_loss_before": 0.2749,
+    "eval_loss_after": 0.2084,
+    "train_loss_min": 0.2132,
+    "train_time_s": 119.0,
+    "sample_output_after": "{\"tool\": \"calculator_calculate\", \"arguments\": {}}"
+  },
+  "env_check": {
+    "versions": {
+      "torch": "2.11.0+cpu",
+      "transformers": "5.20.2",
+      "datasets": "4.8.5",
+      "sklearn": "1.6.1",
+      "pandas": "2.3.3",
+      "psutil": "5.9.5",
+      "peft": "0.21.2",
+      "formatron": "unavailable (ModuleNotFoundError)"
+    },
+    "cuda_available": false,
+    "torch_num_threads": 2
+  },
+  "atlas_split": {
+    "source": "ScaleAI/MCP-Atlas",
+    "license": "CC-BY-4.0",
+    "n_train": 500,
+    "n_dev_final": 60,
+    "dev_hash_sha256": "c8975edcf3d5741435740646ed3c8971f7c000a193ed58e99b3eeb4b924f5b21",
+    "slice": "first-step tool selection",
+    "enabled_tools_mean_dev": 15.03,
+    "top_first_call_tools_all": [
+      [
+        "exa_web_search_exa",
+        42
+      ],
+      [
+        "oxylabs_google_search_scraper",
+        41
+      ],
+      [
+        "filesystem_list_allowed_directories",
+        36
+      ],
+      [
+        "brave-search_brave_web_search",
+        34
+      ],
+      [
+        "cli-mcp-server_show_security_rules",
+        26
+      ],
+      [
+        "ddg-search_search",
+        25
+      ],
+      [
+        "open-library_get_book_by_title",
+        24
+      ],
+      [
+        "desktop-commander_get_config",
+        22
+      ]
+    ]
+  }
+}

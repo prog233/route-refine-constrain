@@ -1,5 +1,5 @@
 {
-  "ipw_proxy_assumed_15W": 0.0,
+  "ipw_proxy_assumed_15W": 0.0083,
   "note": "accuracy per watt proxy; 15 W nominal CPU envelope assumed, not measured",
   "semantic_metric_used": "constrained tool_exact (notebook 05)"
 }
