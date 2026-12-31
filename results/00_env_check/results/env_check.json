@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "psutil": "5.9.5",
+    "peft": "0.21.2",
+    "formatron": "unavailable (ModuleNotFoundError)"
+  },
+  "cuda_available": false,
+  "torch_num_threads": 2
+}
