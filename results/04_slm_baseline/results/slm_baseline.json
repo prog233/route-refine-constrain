@@ -1,0 +1,107 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "backend": "torch fp32 cpu",
+  "max_new_tokens": 160,
+  "n": 8,
+  "json_valid": 0.875,
+  "schema_valid": 0.875,
+  "tool_in_catalog": 0.875,
+  "tool_exact": 0.0,
+  "args_exact": 0.0,
+  "args_key_cover": 0.25,
+  "majority_tool_baseline": "oxylabs_google_search_scraper",
+  "majority_tool_exact_rate": 0.0,
+  "mean_latency_s": 7.44,
+  "mean_tok_per_s": 6.3,
+  "peak_rss_gb": 4.18,
+  "per_example": [
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 5.18,
+      "gen_tokens": 31,
+      "tok_per_s": 6.0
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true,
+      "latency_s": 8.04,
+      "gen_tokens": 55,
+      "tok_per_s": 6.8
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 5.99,
+      "gen_tokens": 39,
+      "tok_per_s": 6.5
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 4.0,
+      "gen_tokens": 21,
+      "tok_per_s": 5.3
+    },
+    {
+      "json_valid": false,
+      "schema_valid": false,
+      "tool_in_catalog": false,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 20.26,
+      "gen_tokens": 154,
+      "tok_per_s": 7.6
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": true,
+      "latency_s": 5.56,
+      "gen_tokens": 34,
+      "tok_per_s": 6.1
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 5.76,
+      "gen_tokens": 36,
+      "tok_per_s": 6.2
+    },
+    {
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_in_catalog": true,
+      "tool_exact": false,
+      "args_exact": false,
+      "args_key_cover": false,
+      "latency_s": 4.76,
+      "gen_tokens": 30,
+      "tok_per_s": 6.3
+    }
+  ]
+}
