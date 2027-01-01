@@ -24,6 +24,10 @@ TITLES2 = {
 
 # ---------------------------------------------------------------- shared cells
 
+PATCH_FR_PEFT = PATCH_FR.replace(
+    '"transformers==4.51.3", "formatron==0.5.0", "pydantic>=2,<3",\n                "datasets>=5.0", "accelerate>=0.30"',
+    '"transformers==4.51.3", "formatron==0.5.0", "pydantic>=2,<3",\n                "datasets>=5.0", "accelerate>=0.30", "peft==0.22.0"')
+
 RENDER2 = r'''import json, time
 import numpy as np
 from formatron.formatter import FormatterBuilder
@@ -239,7 +243,7 @@ NOTEBOOKS2["10_rft_distill"] = [
            "fine-tuned on the gold targets of verified tasks with teacher-style confidence weighting, "
            "then evaluated on the same 40 dev tasks as notebook 09 (paired).\n\n"
            "Full CKD (top-k KL from a 7B+ teacher) needs GPU — documented in the roadmap."),
-    ("code", PATCH_FR),
+    ("code", PATCH_FR_PEFT),
     ("code", MODEL_LOAD),
     ("code", ATLAS),
     ("code", RENDER),
