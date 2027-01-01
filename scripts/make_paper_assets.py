@@ -162,7 +162,8 @@ if f09:
 f10 = load("rft_distill")
 if f10:
     panels.append(("10 C: RFT student", tax(flat_rows(f10, "rows_C"))))
-f11 = load("scale_eval")
+f11 = load("scale_main")
+rel = load("scale_reliability")
 if f11:
     panels.append((f"11: held-out\n(n={f11['n_eval_tasks']})", tax(flat_rows(f11, "rows_B"))))
 if panels:
@@ -295,9 +296,10 @@ if f11:
     L.append(f"- **n={f11['n_eval_tasks']} tasks** (retriever/shots fit only on dev60): tool_exact "
              f"**{B11['tool_exact']:.3f}** (95% bootstrap CI {f11['tool_exact_bootstrap95CI']}), "
              f"structural {struct_mean(B11):.3f}, recall@5 {B11['retriever_recall_at5']:.3f}\n")
-    p3 = f11["pass3_style_reliability"]
-    L.append(f"- pass3-style reliability: **{p3['pass3']}/{p3['n']}** all-3-attempts-correct; "
-             f"self-consistency {p3['self_consistent']}/{p3['n']}\n")
+    p3 = rel
+    if p3:
+        L.append(f"- pass3-style reliability: **{p3['pass3']}/{p3['n']}** all-3-attempts-correct; "
+                 f"self-consistency {p3['self_consistent']}/{p3['n']}\n")
     pm = load("plan_metrics")
     if pm:
         L.append(f"- plan metrics (n={pm['n']}): coverage {pm['plan_coverage_mean']}, "

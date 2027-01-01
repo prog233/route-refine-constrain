@@ -106,14 +106,16 @@ def make_plan_lp(rec):
 
 def eval_config_b(modelm, tokm, ret, shots, eval_recs, max_new=160, temp=0.0, seeds=(0, 1, 2)):
     # Config B = retriever(top-5) + few-shot + Formatron enum constraint.
+    # NOTE: a FRESH logits processor per attempt - formatron tracks the generation
+    # length internally and does not reset across generate() calls.
     rows = []
     for rec in eval_recs:
         sub, _sims = ret.topk(rec["prompt"], rec["enabled_tools"], 5)
-        lp = make_lp(sub)
         enc = tokm(render_prompt_fs(tokm, rec, shots, sub), return_tensors="pt")
         attempts = []
         runs = 1 if temp == 0.0 else len(seeds)
         for i in range(runs):
+            lp = make_lp(sub)
             kw = {"max_new_tokens": max_new, "pad_token_id": tokm.eos_token_id}
             if temp == 0.0:
                 kw["do_sample"] = False
@@ -397,30 +399,32 @@ ret = NamePriorRetriever([r["prompt"] for r in dev])
 shots = pick_shots(dev, 3, start=0)
 t0 = time.perf_counter()
 rows_B = eval_config_b(model, tok, ret, shots, eval_recs, max_new=160, temp=0.0)
-print(f"main pass done in {time.perf_counter()-t0:.0f}s")'''),
-    ("code", r'''import os, json, resource
+print(f"main pass done in {time.perf_counter()-t0:.0f}s")
 sumB, flatB = summarize_rows(rows_B)
 vals = [1.0 if a["tool_exact"] else 0.0 for a in flatB]
 rng = __import__("random").Random(0)
 means = sorted(sum((vals[rng.randrange(len(vals))] for _ in vals), 0.0) / len(vals) for _ in range(1000))
 ci = [round(means[24], 4), round(means[975], 4)]
-print("tool_exact:", sumB["tool_exact"], "| bootstrap95CI:", ci)
-# pass3 reliability on first 50 held-out tasks (3 sampled attempts)
+import os, json
+os.makedirs("/kaggle/working/results", exist_ok=True)
+json.dump({"n_eval_tasks": len(eval_recs), "config_B_held_out": sumB,
+           "tool_exact_bootstrap95CI": ci, "rows_B": rows_B},
+          open("/kaggle/working/results/scale_main.json", "w"), indent=2)
+print("tool_exact:", sumB["tool_exact"], "| bootstrap95CI:", ci, "| (scale_main.json written)")'''),
+    ("md", "### Phase 2 — pass³ reliability (3 sampled attempts, fresh FSM each attempt)\n\n"
+           "Selection-level analog of DynamicMCPBench pass³: a task counts only if **all three** "
+           "sampled attempts (t=0.7, top-p 0.9) pick the gold first-call tool."),
+    ("code", r'''import json, time, os
 t0 = time.perf_counter()
 rel_rows = eval_config_b(model, tok, ret, shots, eval_recs[:50], max_new=160, temp=0.7, seeds=(11, 22, 33))
 p3 = sum(1 for r in rel_rows if all(a["tool_exact"] for a in r["attempts"]))
 maj_agree = sum(1 for r in rel_rows if len({a["pred_tool"] for a in r["attempts"]}) == 1)
 print(f"pass3: {p3}/50 | self-consistency: {maj_agree}/50 ({time.perf_counter()-t0:.0f}s)")
-res = {"n_eval_tasks": len(eval_recs), "config_B_held_out": sumB,
-       "tool_exact_bootstrap95CI": ci,
-       "pass3_style_reliability": {"n": 50, "pass3": p3, "self_consistent": maj_agree,
-                                    "note": "selection-level analog of DynamicMCPBench pass3; "
-                                            "all 3 sampled attempts (t=0.7) must be tool_exact"},
-       "peak_rss_gb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2),
-       "rows_B": rows_B}
-os.makedirs("/kaggle/working/results", exist_ok=True)
-json.dump(res, open("/kaggle/working/results/scale_eval.json", "w"), indent=2)
-print(json.dumps({k: v for k, v in res.items() if k != "rows_B"}, indent=2))'''),
+json.dump({"n": 50, "pass3": p3, "self_consistent": maj_agree,
+           "note": "selection-level analog of DynamicMCPBench pass3; all 3 sampled attempts "
+                   "(t=0.7) must be tool_exact; fresh logits processor per attempt"},
+          open("/kaggle/working/results/scale_reliability.json", "w"), indent=2)
+print("scale_reliability.json written")'''),
     ("code", r'''# plan coverage/precision/order on 30 held-out tasks vs reference trajectories
 import json, time, torch, os
 from datasets import load_dataset
