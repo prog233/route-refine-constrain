@@ -8,7 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build_notebooks import (ATLAS, MODEL_LOAD, PATCH_FR, PIP_ML, RENDER, USER,  # noqa: E402
+from build_notebooks import (ATLAS, MODEL_LOAD, PATCH_FR, RENDER, USER,  # noqa: E402
                              code_cell, md_cell)
 
 ROOT = pathlib.Path(HERE).parent
@@ -169,7 +169,7 @@ NOTEBOOKS2["09_neural_upgrade"] = [
            "Config **B** = name-prior retriever (top-5 of ~15 candidates) + 3-shot ICL from the "
            "held-out train split + Formatron enum constraint. Same model, same tasks — fully paired.\n\n"
            "`retriever_recall@5` is the diagnostic ceiling: B cannot exceed it."),
-    ("code", PIP_ML),
+    ("code", PATCH_FR),
     ("code", MODEL_LOAD),
     ("code", ATLAS),
     ("code", RENDER),
