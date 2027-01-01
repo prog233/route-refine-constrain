@@ -1,0 +1,1410 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_tasks": 40,
+  "config_A_zero_shot_unconstrained": {
+    "n_tasks": 40,
+    "n_attempts": 40,
+    "retriever_recall_at5": 0.0,
+    "json_valid": 0.85,
+    "schema_valid": 0.85,
+    "tool_in_catalog": 0.775,
+    "tool_exact": 0.1,
+    "args_exact": 0.075,
+    "args_key_cover": 0.375,
+    "mean_latency_s": 6.88,
+    "taxonomy": {
+      "correct": 0,
+      "argument": 4,
+      "selection": 30,
+      "structural": 6
+    }
+  },
+  "config_B_retriever_fewshot_constrained": {
+    "n_tasks": 40,
+    "n_attempts": 40,
+    "retriever_recall_at5": 0.475,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "tool_in_catalog": 1.0,
+    "tool_exact": 0.15,
+    "args_exact": 0.05,
+    "args_key_cover": 0.4,
+    "mean_latency_s": 8.63,
+    "taxonomy": {
+      "correct": 0,
+      "argument": 6,
+      "selection": 34,
+      "structural": 0
+    }
+  },
+  "mcnemar_counts_B_vs_A": {
+    "B_only_correct": 5,
+    "A_only_correct": 3
+  },
+  "rapl_available": 0,
+  "peak_rss_gb": 4.19,
+  "rows_A": [
+    {
+      "task": "689bd255c0422b257e7dfcf4",
+      "gold_tool": "fetch_fetch",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.5,
+          "pred_tool": "calculator_calculate"
+        }
+      ]
+    },
+    {
+      "task": "6887c6d4614f06dc73af243e",
+      "gold_tool": "notion_API-post-search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.25,
+          "pred_tool": "notion_API-post-database-query"
+        }
+      ]
+    },
+    {
+      "task": "689bd255c0422b257e7dfcbb",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.12,
+          "pred_tool": "pubmed_search_pubmed_key_words"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f211",
+      "gold_tool": "arxiv_search_papers",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.28,
+          "pred_tool": "met-museum_list-departments"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfe4",
+      "gold_tool": "national-parks_findParks",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 19.14,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1fe5",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.67,
+          "pred_tool": "filesystem_read_file"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfce",
+      "gold_tool": "met-museum_search-museum-objects",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.0,
+          "pred_tool": "national-parks_getParkDetails"
+        }
+      ]
+    },
+    {
+      "task": "689f4d693e212e8ef339072a",
+      "gold_tool": "pubmed_search_pubmed_key_words",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.04,
+          "pred_tool": "github_search_repositories"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b202a",
+      "gold_tool": "oxylabs_google_search_scraper",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.06,
+          "pred_tool": "national-parks_getParkDetails"
+        }
+      ]
+    },
+    {
+      "task": "68925f01db31fe35560e3e85",
+      "gold_tool": "airtable_list_bases",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.27,
+          "pred_tool": "github_search_repositories"
+        }
+      ]
+    },
+    {
+      "task": "6888e207a34beb25cfedda6a",
+      "gold_tool": "cli-mcp-server_show_security_rules",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.13,
+          "pred_tool": "cli-mcp-server_show_security_rules"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b2014",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 3.49,
+          "pred_tool": "slack_channels_list"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1fe1",
+      "gold_tool": "cli-mcp-server_run_command",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.81,
+          "pred_tool": "alchemy_fetchTokenPriceHistoryBySymbol"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1ffd",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": true,
+          "args_key_cover": true,
+          "latency_s": 3.47,
+          "pred_tool": "filesystem_list_directory"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f21b",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 4.99,
+          "pred_tool": "lara-translate_translate"
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fd2",
+      "gold_tool": "github_search_repositories",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.46,
+          "pred_tool": "github_search_issues"
+        }
+      ]
+    },
+    {
+      "task": "688ba1b3e95696e72dd93eaf",
+      "gold_tool": "desktop-commander_list_directory",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.14,
+          "pred_tool": "pubmed_search_pubmed_title"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f23b",
+      "gold_tool": "memory_read_graph",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.33,
+          "pred_tool": "filesystem_read_multiple_files"
+        }
+      ]
+    },
+    {
+      "task": "68a398aa2f58036e8d45edfd",
+      "gold_tool": "open-library_get_book_by_title",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.85,
+          "pred_tool": "mongodb_collection-storage-size"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f248",
+      "gold_tool": "oxylabs_google_search_scraper",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 10.1,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfcb",
+      "gold_tool": "mongodb_list-databases",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.23,
+          "pred_tool": "brave-search_brave_web_search"
+        }
+      ]
+    },
+    {
+      "task": "6888e207a34beb25cfedda46",
+      "gold_tool": "cli-mcp-server_show_security_rules",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.56,
+          "pred_tool": "github_create_or_update_file"
+        }
+      ]
+    },
+    {
+      "task": "689af4e653c3905e7b5b2568",
+      "gold_tool": "met-museum_get-museum-object",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.77,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233e016",
+      "gold_tool": "mongodb_list-databases",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": true,
+          "args_key_cover": true,
+          "latency_s": 3.57,
+          "pred_tool": "mongodb_collection-storage-size"
+        }
+      ]
+    },
+    {
+      "task": "6887c6d4614f06dc73af2411",
+      "gold_tool": "whois_whois_domain",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.79,
+          "pred_tool": "arxiv_search_papers"
+        }
+      ]
+    },
+    {
+      "task": "68925f01db31fe35560e3ebf",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 12.27,
+          "pred_tool": "mongodb_collection_storage_size"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233e028",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 3.42,
+          "pred_tool": "mongodb_list_databases"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f20e",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 5.46,
+          "pred_tool": "filesystem_read_multiple_files"
+        }
+      ]
+    },
+    {
+      "task": "6886306b5ed4da6b2c3811a0",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 6.18,
+          "pred_tool": "brave-search_brave_web_search"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f1fe",
+      "gold_tool": "national-parks_findParks",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.78,
+          "pred_tool": "national-parks_findParks"
+        }
+      ]
+    },
+    {
+      "task": "6896416f7b30e5d8ccd7c913",
+      "gold_tool": "ddg-search_search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 9.76,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "689bd255c0422b257e7dfcb8",
+      "gold_tool": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 20.59,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fdf",
+      "gold_tool": "ddg-search_search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.59,
+          "pred_tool": "osm-mcp-server_find_parking_facilities"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b2030",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.96,
+          "pred_tool": "github_search_repositories"
+        }
+      ]
+    },
+    {
+      "task": "689f4d693e212e8ef3390744",
+      "gold_tool": "whois_whois_domain",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 4.54,
+          "pred_tool": "github_search_users"
+        }
+      ]
+    },
+    {
+      "task": "6890e7fd2516f66b0a628e7e",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.34,
+          "pred_tool": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies"
+        }
+      ]
+    },
+    {
+      "task": "68952adeba1c2ad4e6a5db37",
+      "gold_tool": "airtable_list_bases",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": true,
+          "args_key_cover": true,
+          "latency_s": 3.77,
+          "pred_tool": "cli-mcp-server_show_security_rules"
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fbc",
+      "gold_tool": "open-library_get_book_by_title",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 5.12,
+          "pred_tool": "context7_get-library-docs"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfec",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": false,
+          "schema_valid": false,
+          "tool_in_catalog": false,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 18.8,
+          "pred_tool": null
+        }
+      ]
+    },
+    {
+      "task": "688706e2ca6b3308497106ec",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": null,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.63,
+          "pred_tool": "lara-translate_translate"
+        }
+      ]
+    }
+  ],
+  "rows_B": [
+    {
+      "task": "689bd255c0422b257e7dfcf4",
+      "gold_tool": "fetch_fetch",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.16,
+          "pred_tool": "github_list_commits"
+        }
+      ]
+    },
+    {
+      "task": "6887c6d4614f06dc73af243e",
+      "gold_tool": "notion_API-post-search",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 9.48,
+          "pred_tool": "notion_API-post-search"
+        }
+      ]
+    },
+    {
+      "task": "689bd255c0422b257e7dfcbb",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 7.8,
+          "pred_tool": "exa_web_search_exa"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f211",
+      "gold_tool": "arxiv_search_papers",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.14,
+          "pred_tool": "arxiv_search_papers"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfe4",
+      "gold_tool": "national-parks_findParks",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 9.54,
+          "pred_tool": "national-parks_findParks"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1fe5",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": true,
+          "args_key_cover": true,
+          "latency_s": 6.97,
+          "pred_tool": "lara-translate_list_languages"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfce",
+      "gold_tool": "met-museum_search-museum-objects",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.18,
+          "pred_tool": "national-parks_findParks"
+        }
+      ]
+    },
+    {
+      "task": "689f4d693e212e8ef339072a",
+      "gold_tool": "pubmed_search_pubmed_key_words",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.32,
+          "pred_tool": "pubmed_get_pubmed_article_metadata"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b202a",
+      "gold_tool": "oxylabs_google_search_scraper",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.36,
+          "pred_tool": "national-parks_getVisitorCenters"
+        }
+      ]
+    },
+    {
+      "task": "68925f01db31fe35560e3e85",
+      "gold_tool": "airtable_list_bases",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 9.84,
+          "pred_tool": "airtable_list_records"
+        }
+      ]
+    },
+    {
+      "task": "6888e207a34beb25cfedda6a",
+      "gold_tool": "cli-mcp-server_show_security_rules",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": true,
+          "args_key_cover": true,
+          "latency_s": 6.79,
+          "pred_tool": "lara-translate_list_languages"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b2014",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.02,
+          "pred_tool": "slack_channels_list"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1fe1",
+      "gold_tool": "cli-mcp-server_run_command",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 13.12,
+          "pred_tool": "weather-data_weather_search"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b1ffd",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 11.1,
+          "pred_tool": "git_git_diff_staged"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f21b",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 12.8,
+          "pred_tool": "lara-translate_translate"
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fd2",
+      "gold_tool": "github_search_repositories",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.19,
+          "pred_tool": "github_get_issue"
+        }
+      ]
+    },
+    {
+      "task": "688ba1b3e95696e72dd93eaf",
+      "gold_tool": "desktop-commander_list_directory",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.71,
+          "pred_tool": "desktop-commander_read_file"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f23b",
+      "gold_tool": "memory_read_graph",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.12,
+          "pred_tool": "filesystem_read_file"
+        }
+      ]
+    },
+    {
+      "task": "68a398aa2f58036e8d45edfd",
+      "gold_tool": "open-library_get_book_by_title",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.55,
+          "pred_tool": "mongodb_count"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f248",
+      "gold_tool": "oxylabs_google_search_scraper",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.05,
+          "pred_tool": "weather_find_weather_stations"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfcb",
+      "gold_tool": "mongodb_list-databases",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 7.59,
+          "pred_tool": "desktop-commander_read_file"
+        }
+      ]
+    },
+    {
+      "task": "6888e207a34beb25cfedda46",
+      "gold_tool": "cli-mcp-server_show_security_rules",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 13.42,
+          "pred_tool": "github_create_or_update_file"
+        }
+      ]
+    },
+    {
+      "task": "689af4e653c3905e7b5b2568",
+      "gold_tool": "met-museum_get-museum-object",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.02,
+          "pred_tool": "met-museum_list-departments"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233e016",
+      "gold_tool": "mongodb_list-databases",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.51,
+          "pred_tool": "arxiv_search_papers"
+        }
+      ]
+    },
+    {
+      "task": "6887c6d4614f06dc73af2411",
+      "gold_tool": "whois_whois_domain",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.62,
+          "pred_tool": "arxiv_search_papers"
+        }
+      ]
+    },
+    {
+      "task": "68925f01db31fe35560e3ebf",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.64,
+          "pred_tool": "mongodb_list-databases"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233e028",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.64,
+          "pred_tool": "mongodb_list-databases"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f20e",
+      "gold_tool": "filesystem_list_allowed_directories",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 7.57,
+          "pred_tool": "filesystem_read_file"
+        }
+      ]
+    },
+    {
+      "task": "6886306b5ed4da6b2c3811a0",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 13.77,
+          "pred_tool": "twelvedata_GetTimeSeriesMacd"
+        }
+      ]
+    },
+    {
+      "task": "689e0b1d9c8e2ac413c1f1fe",
+      "gold_tool": "national-parks_findParks",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.98,
+          "pred_tool": "national-parks_getCampgrounds"
+        }
+      ]
+    },
+    {
+      "task": "6896416f7b30e5d8ccd7c913",
+      "gold_tool": "ddg-search_search",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.1,
+          "pred_tool": "ddg-search_fetch_content"
+        }
+      ]
+    },
+    {
+      "task": "689bd255c0422b257e7dfcb8",
+      "gold_tool": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": true,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.74,
+          "pred_tool": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies"
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fdf",
+      "gold_tool": "ddg-search_search",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.75,
+          "pred_tool": "osm-mcp-server_find_ev_charging_stations"
+        }
+      ]
+    },
+    {
+      "task": "689cd6f8522029b7ad7b2030",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.27,
+          "pred_tool": "github_search_issues"
+        }
+      ]
+    },
+    {
+      "task": "689f4d693e212e8ef3390744",
+      "gold_tool": "whois_whois_domain",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.41,
+          "pred_tool": "github_search_users"
+        }
+      ]
+    },
+    {
+      "task": "6890e7fd2516f66b0a628e7e",
+      "gold_tool": "exa_web_search_exa",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 8.73,
+          "pred_tool": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies"
+        }
+      ]
+    },
+    {
+      "task": "68952adeba1c2ad4e6a5db37",
+      "gold_tool": "airtable_list_bases",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 13.06,
+          "pred_tool": "airtable_list_records"
+        }
+      ]
+    },
+    {
+      "task": "68993ef3cf3e953b8ab83fbc",
+      "gold_tool": "open-library_get_book_by_title",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 7.78,
+          "pred_tool": "whois_whois_tld"
+        }
+      ]
+    },
+    {
+      "task": "689a373e148a49f91233dfec",
+      "gold_tool": "brave-search_brave_web_search",
+      "retriever_hit5": false,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": true,
+          "latency_s": 8.39,
+          "pred_tool": "arxiv_search_papers"
+        }
+      ]
+    },
+    {
+      "task": "688706e2ca6b3308497106ec",
+      "gold_tool": "slack_channels_list",
+      "retriever_hit5": true,
+      "attempts": [
+        {
+          "json_valid": true,
+          "schema_valid": true,
+          "tool_in_catalog": true,
+          "tool_exact": false,
+          "args_exact": false,
+          "args_key_cover": false,
+          "latency_s": 6.91,
+          "pred_tool": "lara-translate_list_languages"
+        }
+      ]
+    }
+  ]
+}

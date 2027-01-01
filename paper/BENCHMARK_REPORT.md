@@ -18,6 +18,12 @@ All runs: Kaggle CPU kernels (2 threads, fp32, greedy unless stated). Evaluation
 
 - n=8 paired: unconstrained structural 0.875 / semantic 0.000; +Formatron structural **1.000** / semantic **0.125** -> form fixed, selection not
 
+## 5. Neural-path upgrade (n=40 paired)
+
+- A zero-shot: structural 0.825, tool_exact 0.100
+- B retriever+few-shot+constraint: structural 1.000, tool_exact **0.150**, retriever recall@5 **0.475** (ceiling)
+- McNemar counts: B-only 5, A-only 3
+
 ## 9. Integrated system (n=36)
 
 - routing 1.00; end-to-end symbolic 1.00, abstain 1.00, neural 0.19; **LM invoked 44.4%**
