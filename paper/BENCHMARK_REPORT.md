@@ -1,0 +1,30 @@
+# RRC benchmark report (auto-generated from results/*.json)
+
+All runs: Kaggle CPU kernels (2 threads, fp32, greedy unless stated). Evaluation benchmark: **MCP-Atlas** (`ScaleAI/MCP-Atlas`, CC-BY-4.0), first-step tool-selection slice; distractor-rich (7-37 enabled tools/task).
+
+## 1. Benchmark validity audit
+
+- `sml_mcp_benchmark`: regex achieves **100%** tool exact / 79% params exact with NO model (tool name leaked in 100% of prompts) -> template-gameable, cannot support SOTA claims; published Qwen2.5-0.5B baseline was 72%.
+
+## 2. Main benchmark protocol
+
+- MCP-Atlas frozen dev split: 60 tasks, mean 15.0 tools/task, sha256 `c8975edcf3d5...`
+
+## 3. Router (neuro-symbolic gate)
+
+- routing accuracy **1.00** at **1.451 ms/query** (weak-label supervision, documented)
+
+## 4. Two-axis result (form vs selection)
+
+- n=8 paired: unconstrained structural 0.875 / semantic 0.000; +Formatron structural **1.000** / semantic **0.125** -> form fixed, selection not
+
+## 9. Integrated system (n=36)
+
+- routing 1.00; end-to-end symbolic 1.00, abstain 1.00, neural 0.19; **LM invoked 44.4%**
+
+- IPW proxy 0.0083 acc/W (15 W assumed, not measured)
+
+
+## Scale caveat
+
+Smoke-to-medium scale (8-435 tasks). True MCP-Atlas claim coverage / pass@0.75 and DynamicMCPBench effect scoring need live MCP server execution; measured power (RAPL/Pi) pending. Figures: paper/figures/.
