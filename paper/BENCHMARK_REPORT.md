@@ -24,6 +24,10 @@ All runs: Kaggle CPU kernels (2 threads, fp32, greedy unless stated). Evaluation
 - B retriever+few-shot+constraint: structural 1.000, tool_exact **0.150**, retriever recall@5 **0.475** (ceiling)
 - McNemar counts: B-only 5, A-only 3
 
+## 6. Teacher-assisted RFT (CPU-adapted)
+
+- teacher yield 5/32 verified; RFT loss 1.251798152923584 -> 0.584919273853302; student tool_exact **0.100** (recall@5 0.475)
+
 ## 9. Integrated system (n=36)
 
 - routing 1.00; end-to-end symbolic 1.00, abstain 1.00, neural 0.19; **LM invoked 44.4%**

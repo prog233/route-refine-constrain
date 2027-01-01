@@ -372,8 +372,26 @@ NOTEBOOKS2["11_scale_eval"] = [
     ("code", RENDER2),
     ("code", r'''import time, torch
 recs, dev = build_atlas_slice(60)
+# some held-out ENABLED_TOOLS entries are dicts, not strings -> normalize
+def _san(recs):
+    n = 0
+    for r in recs:
+        tools = r["enabled_tools"]
+        if any(not isinstance(t, str) for t in tools):
+            r["enabled_tools"] = [t if isinstance(t, str)
+                                  else (t.get("name") if isinstance(t, dict) else str(t))
+                                  for t in tools]
+            r["enabled_tools"] = [t for t in r["enabled_tools"] if t]
+            n += 1
+        if r["first_call"] and r["first_call"]["name"] not in r["enabled_tools"]:
+            r["first_call"] = None
+    return n
+n_fixed_dev = _san(dev)
+n_fixed_eval = _san(recs)
+dev = [r for r in dev if r["first_call"]]
 dev_ids = {r["task"] for r in dev}
 eval_recs = [r for r in recs if r["task"] not in dev_ids and r["first_call"]]
+print("sanitized rows with non-string tools:", n_fixed_dev, "(dev)", n_fixed_eval, "(eval)")
 print("held-out eval tasks:", len(eval_recs))
 ret = NamePriorRetriever([r["prompt"] for r in dev])
 shots = pick_shots(dev, 3, start=0)
