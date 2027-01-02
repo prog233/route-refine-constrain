@@ -24,3 +24,4 @@ __pycache__/
 outputs/
 .cache/
 *.log
+paper/_body.pdf
