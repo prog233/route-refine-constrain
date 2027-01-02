@@ -1,0 +1,9 @@
+{
+  "n": 30,
+  "plan_coverage_mean": 0.2444,
+  "plan_precision_mean": 0.2444,
+  "kendall_tau_mean_where2": 0.5,
+  "n_tau_pairs": 4,
+  "note": "selection-level analog of MCP-Atlas coverage-precision-order; true claim scoring needs live MCP execution",
+  "runtime_s": 214.5
+}

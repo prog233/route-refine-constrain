@@ -1,0 +1,6 @@
+{
+  "n": 50,
+  "pass3": 4,
+  "self_consistent": 21,
+  "note": "selection-level analog of DynamicMCPBench pass3; all 3 sampled attempts (t=0.7) must be tool_exact; fresh logits processor per attempt"
+}

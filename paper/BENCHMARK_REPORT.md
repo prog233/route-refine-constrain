@@ -28,6 +28,14 @@ All runs: Kaggle CPU kernels (2 threads, fp32, greedy unless stated). Evaluation
 
 - teacher yield 5/32 verified; RFT loss 1.251798152923584 -> 0.584919273853302; student tool_exact **0.100** (recall@5 0.475)
 
+## 7. Held-out scale evaluation
+
+- **n=440 tasks** (retriever/shots fit only on dev60): tool_exact **0.134** (95% bootstrap CI [0.1023, 0.1659]), structural 0.989, recall@5 0.432
+
+- pass3-style reliability: **4/50** all-3-attempts-correct; self-consistency 21/50
+
+- plan metrics (n=30): coverage 0.2444, precision 0.2444, Kendall tau 0.5
+
 ## 9. Integrated system (n=36)
 
 - routing 1.00; end-to-end symbolic 1.00, abstain 1.00, neural 0.19; **LM invoked 44.4%**
