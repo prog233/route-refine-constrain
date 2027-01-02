@@ -89,6 +89,29 @@ eliminating over half of LM invocations.
 pipeline and the qualitative gap, not final SOTA numbers. Full-scale evaluation, real teacher-logit
 CKD, and Sim-RL belong on longer/GPU runs.
 
+---
+
+## Phase 2 results (A* roadmap, notebooks 09–12)
+
+| # | Experiment | Key result |
+|---|---|---|
+| 09 | Neural upgrade: retriever + few-shot + constraint (paired, n=40) | structural **1.0/1.0/1.0**, tool_exact 0.10 → **0.15** (McNemar 5:3); **retriever recall@5 = 0.475 is the architecture ceiling** |
+| 10 | Teacher-assisted RFT (CPU-adapted STaR-style) | teacher verified only **5/32** → LoRA on 5 examples → student 0.10 (< B) — honest negative: bottleneck is teacher yield + retriever, not the trainer |
+| 11 | **Held-out scale evaluation (n=440)** + pass³ + plan metrics | structural **0.9886** (5 failures/440); **tool_exact 0.1341, 95% CI [0.1023, 0.1659]**; taxonomy **85% selection / 11% argument / 1% structural**; pass³ 4/50 (self-consistency 21/50); plan coverage 0.244 / precision 0.244 / Kendall τ 0.5 |
+| 12 | Backbone comparison (paired, n=40) + stats | Qwen3-0.6B tool_exact 0.10 vs Qwen2.5-0.5B **0.15** (McNemar p=0.5) and **2.2× slower** on CPU; Qwen2.5 re-run reproduces 09 exactly |
+
+**Scale finding.** The form-vs-selection gap holds at 440-task scale with error bars: constrained
+decoding keeps structural validity at ~99% while semantic accuracy stays at 13.4% [10.2, 16.6] —
+85% of remaining failures are tool-selection errors, and reliability collapses under sampling
+(pass³ 8%). The lexical retriever ceiling (43.2% recall@5) now *quantifies* the next architectural
+fix: tools need descriptions/schemas in the retrieval index, not just names. Paper assets:
+`paper/figures/` (fig3 two-axis, fig4 routing, fig5 efficiency, fig6 taxonomy, fig7 ceiling,
+fig8 backbone), `paper/BENCHMARK_REPORT.md`, `docs/ROADMAP_ASTAR.md`.
+
+**Still pending for A* submission** (documented in the roadmap): real MCP-server execution for
+true claim coverage / pass@0.75, gold-label router supervision, 3-seed training, measured power
+(RAPL unavailable in Kaggle containers), full CKD/Sim-RL on GPU.
+
 ## Security
 
 No tokens or keys are stored in this repository. Kaggle/GitHub credentials live only in

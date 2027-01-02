@@ -36,6 +36,10 @@ All runs: Kaggle CPU kernels (2 threads, fp32, greedy unless stated). Evaluation
 
 - plan metrics (n=30): coverage 0.2444, precision 0.2444, Kendall tau 0.5
 
+## 8. Backbone generality (paired, n=40)
+
+- Qwen2.5-0.5B tool_exact 0.150 vs Qwen3-0.6B **0.100** (McNemar p=0.5); constraint disables Qwen3 thinking by construction
+
 ## 9. Integrated system (n=36)
 
 - routing 1.00; end-to-end symbolic 1.00, abstain 1.00, neural 0.19; **LM invoked 44.4%**
